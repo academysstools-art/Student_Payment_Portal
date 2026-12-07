@@ -37,9 +37,9 @@ export default function AdminDashboard() {
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className={`anim-press flex items-center gap-1.5 px-3 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-colors cursor-pointer ${
                 tab === t.id
-                  ? "bg-[#0B1F33] text-white"
+                  ? "bg-slate-900 text-white"
                   : "text-slate-400 hover:text-slate-600 hover:bg-slate-50"
               }`}
             >
@@ -75,9 +75,9 @@ function AnalyticsTab() {
   const ev = data.eventStats;
 
   return (
-    <div className="space-y-4 anim-fade-up">
+    <div className="space-y-4">
       {/* Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 anim-stagger">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <StatCard icon={Activity} label="Total Logins" value={data.totalLogins} color="blue" />
         <StatCard icon={Users} label="Unique Students" value={data.uniqueStudents} color="emerald" />
         <StatCard icon={Clock} label="Last Login" value={
@@ -181,10 +181,8 @@ function AnalyticsTab() {
 /* ─── Students Tab ─── */
 function StudentsTab() {
   const [query, setQuery] = useState("");
-  const [previewUid, setPreviewUid] = useState("");
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [previewError, setPreviewError] = useState("");
 
   async function handleSearch(e) {
     e.preventDefault();
@@ -199,57 +197,12 @@ function StudentsTab() {
     setLoading(false);
   }
 
-  function handleOpenPreview(e) {
-    e.preventDefault();
-    const uid = previewUid.trim();
-    if (!uid) {
-      setPreviewError("Enter a User ID to open preview");
-      return;
-    }
-    setPreviewError("");
-    openStudentPreviewTab(uid);
-  }
-
   return (
     <div className="space-y-4">
-      <div className="bg-white rounded-xl border border-slate-200 p-4">
-        <h3 className="font-black text-sm text-slate-800 mb-1">Student portal preview</h3>
-        <p className="text-xs text-slate-400 mb-3">
-          Paste any User ID to open that student&apos;s payment page as they see it.
-        </p>
-        <form onSubmit={handleOpenPreview} className="flex flex-col sm:flex-row gap-2">
-          <label className="sr-only" htmlFor="preview-user-id">
-            User ID
-          </label>
-          <input
-            id="preview-user-id"
-            type="text"
-            placeholder="e.g. 2e695cfb-f397-45e6-ab48-bedfb5510e93"
-            value={previewUid}
-            onChange={(e) => {
-              setPreviewUid(e.target.value);
-              if (previewError) setPreviewError("");
-            }}
-            aria-label="User ID"
-            className="flex-1 px-3 py-2 rounded-lg border border-slate-200 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-teal-600 placeholder:text-slate-300"
-          />
-          <button
-            type="submit"
-            className="anim-press px-4 py-2 bg-teal-700 text-white rounded-lg font-black text-xs uppercase tracking-widest hover:bg-teal-600 cursor-pointer inline-flex items-center justify-center gap-1.5"
-          >
-            <Eye size={13} />
-            Open Preview
-          </button>
-        </form>
-        {previewError && (
-          <p className="mt-2 text-xs font-semibold text-rose-600">{previewError}</p>
-        )}
-      </div>
-
       <form onSubmit={handleSearch} className="flex gap-2">
         <input
           type="text"
-          placeholder="Search by User ID or name..."
+          placeholder="Search by User ID..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           className="flex-1 px-3 py-2 rounded-lg border border-slate-200 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-slate-300"
@@ -440,12 +393,12 @@ function ExportTab() {
 /* ─── Shared Components ─── */
 function StatCard({ icon: Icon, label, value, color }) {
   const colors = {
-    blue: "bg-slate-100 text-slate-800",
-    emerald: "bg-teal-50 text-teal-800",
+    blue: "bg-blue-50 text-blue-900",
+    emerald: "bg-emerald-50 text-emerald-700",
     amber: "bg-amber-50 text-amber-700",
   };
   return (
-    <div className="anim-card bg-white p-4 rounded-xl border border-slate-200">
+    <div className="bg-white p-4 rounded-xl border border-slate-200">
       <div className="flex items-center gap-2 mb-2">
         <div className={`p-1.5 rounded-lg ${colors[color]}`}>
           <Icon size={14} />
@@ -459,8 +412,8 @@ function StatCard({ icon: Icon, label, value, color }) {
 
 function Spinner() {
   return (
-    <div className="flex justify-center py-8 anim-fade-in">
-      <Loader2 className="w-6 h-6 text-teal-700 animate-spin" />
+    <div className="flex justify-center py-8">
+      <Loader2 className="w-6 h-6 text-blue-900 animate-spin" />
     </div>
   );
 }

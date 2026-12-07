@@ -46,15 +46,8 @@ function RootRoute() {
 
 function AdminRoute({ children }) {
   const { isAuthenticated, isAdmin } = useAuth();
-  const location = useLocation();
   if (!isAuthenticated || !isAdmin) {
-    return (
-      <Navigate
-        to="/admin-login"
-        replace
-        state={{ from: location.pathname + location.search }}
-      />
-    );
+    return <Navigate to="/admin-login" replace />;
   }
   return children;
 }

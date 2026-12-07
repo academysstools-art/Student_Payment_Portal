@@ -2,8 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { ssoAPI } from "../services/api";
-import AuthShell from "../components/AuthShell";
-import { Loader2, Clock3 } from "lucide-react";
+import { Loader2, TrendingUp } from "lucide-react";
 
 const TOKEN_PARAM_KEYS = [
   "token",
@@ -82,6 +81,27 @@ function goToSsoGate(navigate) {
   navigate({ pathname: "/", search: "", hash: "" }, { replace: true });
 }
 
+function PortalShell({ children }) {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-white via-blue-50 to-blue-200 px-5">
+      <div className="bg-white rounded-[2rem] shadow-2xl p-10 w-full max-w-md">
+        <div className="text-center mb-6">
+          <div className="bg-blue-900 text-white p-3 rounded-xl inline-block mb-4">
+            <TrendingUp size={28} />
+          </div>
+          <h1 className="text-3xl font-black tracking-tighter text-slate-900 mb-1">
+            NxtWave
+          </h1>
+          <p className="text-slate-400 font-bold text-sm uppercase tracking-widest">
+            Student Payment Portal
+          </p>
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}
+
 export default function SSOCallback() {
   const location = useLocation();
   const errorParam = readSsoParam(location, ["error"]);
@@ -133,23 +153,13 @@ export default function SSOCallback() {
 
   if (notInDataset) {
     return (
-      <AuthShell>
-        <div className="glass-notice rounded-2xl px-5 py-5 text-center flex flex-col items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-amber-300/25 border border-amber-100/50 flex items-center justify-center text-amber-50">
-            <Clock3 size={18} aria-hidden="true" />
-          </div>
-          <div className="flex flex-col gap-2">
-            <p className="text-sm font-bold text-white tracking-wide">
-              Pilot access only
-            </p>
-            <p className="text-sm font-medium text-white/90 leading-relaxed">
-              The fee details portal is currently in a pilot phase, but we&apos;ll
-              notify you as soon as it&apos;s ready for you — thank you for your
-              patience!
-            </p>
-          </div>
+      <PortalShell>
+        <div className="bg-amber-50 text-amber-950 px-4 py-4 rounded-xl text-sm font-semibold border border-amber-100 text-center leading-relaxed">
+          The fee details portal is currently in a pilot phase, but we&apos;ll
+          notify you as soon as it&apos;s ready for you — thank you for your
+          patience!
         </div>
-      </AuthShell>
+      </PortalShell>
     );
   }
 
@@ -158,17 +168,13 @@ export default function SSOCallback() {
   }
 
   return (
-    <div className="auth-scene min-h-screen flex items-center justify-center px-4 anim-fade-in">
-      <div
-        className="glass-card rounded-[24px] px-8 py-10 w-full max-w-sm text-center anim-scale-in"
-        role="status"
-        aria-live="polite"
-      >
-        <Loader2 className="w-10 h-10 animate-spin mx-auto mb-4 text-teal-100" aria-hidden="true" />
-        <p className="font-semibold text-sm tracking-wide uppercase text-white">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-white via-blue-50 to-blue-200">
+      <div className="text-center text-blue-900">
+        <Loader2 className="w-10 h-10 animate-spin mx-auto mb-3" />
+        <p className="font-bold text-sm tracking-tighter uppercase">
           Verifying your identity...
         </p>
-        <p className="mt-2 text-xs text-white/80 font-medium leading-relaxed">
+        <p className="mt-2 text-xs text-blue-700 font-medium">
           Validating SSO token and loading payment details
         </p>
       </div>
